@@ -5,7 +5,7 @@ import {loadPromise} from '../../../src/event-helper';
 
 /* extend the base element class and override the layoutCallback function */
 
-class AmpChaseLogon extends AMP.BaseElement {
+class AmpLogon extends AMP.BaseElement {
 
     /** @override */
     createdCallback() {
@@ -22,7 +22,7 @@ class AmpChaseLogon extends AMP.BaseElement {
     /** @override */
     layoutCallback() {
 
-        let baseUrl= 'https://dev1-securecdn.cig.chase.com/weblight/1.0.1-170';
+        let baseUrl= 'https://xxxxx.com/weblight/1.0.1-170';
         /* here we populate the element */
 
         // add a service call ajax call in case we figure out calling services
@@ -81,7 +81,7 @@ class AmpChaseLogon extends AMP.BaseElement {
                 let el = e.target;
                 let username = el.getAttribute('username');
                 let passwd = el.getAttribute('passwd');
-                let service = baseUrl+'/svc/wl/mfasa/auth/fcc/login';
+                let service = baseUrl+'/serviceURI';
                 ajaxCall(service, {'UserName' : username, 'paassWord': passwd});
                 // now call ajax call after building the form and based on return redirect to dashbaord
                 e.preventDefault();
@@ -95,16 +95,10 @@ class AmpChaseLogon extends AMP.BaseElement {
 };
 
 /* this function actually calls browser to create a custom element */
-AMP.registerElement('amp-logon', AmpChaseLogon, $CSS$);
+AMP.registerElement('amp-logon', AmpLogon, $CSS$);
 `
 
 =========
-
- <!-- Startup image for web apps -->
-    <link rel="apple-touch-startup-image" href="https://dev1-securecdn.cig.chase.com/weblight/1.0.1-170/common/assets/img/splash/ipad-landscape.png" media="screen and (min-device-width: 481px) and (max-device-width: 1024px) and (orientation:landscape)">
-    <link rel="apple-touch-startup-image" href="https://dev1-securecdn.cig.chase.com/weblight/1.0.1-170/common/assets/img/splash/ipad-portrait.png" media="screen and (min-device-width: 481px) and (max-device-width: 1024px) and (orientation:portrait)">
-    <link rel="apple-touch-startup-image" href="https://dev1-securecdn.cig.chase.com/weblight/1.0.1-170/common/assets/img/splash/iphone.png" media="screen and (max-device-width: 320px)">
-
 
 
     <main id="logon-content" data-has-view="true">
@@ -113,17 +107,17 @@ AMP.registerElement('amp-logon', AmpChaseLogon, $CSS$);
                 <div class="jpui background image fixed " id="geoImage">
                     <style type="text/css">
                         .jpui.background.image {
-                            background-image: url(https://securecdn-qa1.jpmchase.net/content/geo-images/images/background.mobile.day.6.jpeg/43021.jpeg);
-                            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='https://securecdn-qa1.jpmchase.net/content/geo-images/images/background.mobile.day.6.jpeg/43021.jpeg', sizingMethod='scale');
-                            -ms-filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='https://securecdn-qa1.jpmchase.net/content/geo-images/images/background.mobile.day.6.jpeg/43021.jpeg', sizingMethod='scale');
+                            background-image: url(/43021.jpeg);
+                            filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='43021.jpeg', sizingMethod='scale');
+                            -ms-filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='43021.jpeg', sizingMethod='scale');
                         }
                         @media (min-width:568px) {
                             .jpui.background.image{background-image:url(https://securecdn-qa1.jpmchase.net/content/geo-images/images/background.mobile.day.6.jpeg/43021.jpeg);  }
                         }
                         @media (min-width:768px) {
-                            .jpui.background.image{background-image:url(https://securecdn-qa1.jpmchase.net/content/geo-images/images/background.tablet.day.6.jpeg/43021.jpeg); }
+                            .jpui.background.image{background-image:url(43021.jpeg); }
                         }
-                        @media (min-width:1024px) { .jpui.background.image{background-image:url(https://securecdn-qa1.jpmchase.net/content/geo-images/images/background.desktop.day.6.jpeg/43021.jpeg); }
+                        @media (min-width:1024px) { .jpui.background.image{background-image:url(43021.jpeg); }
                         }
                     </style>
                 </div>
@@ -237,15 +231,14 @@ AMP.registerElement('amp-logon', AmpChaseLogon, $CSS$);
                             <li><a href="#" data-attr="LOGON_FOOTER_MENU.requestMortgageLoanOriginators">SAFE Act: Chase Mortgage Loan Originators</a></li>
                             <li><a href="#" data-attr="LOGON_FOOTER_MENU.requestHomeMortgageDisclosureAct">Home Mortgage Disclosure Act (HMDA)</a></li>
                             <li><a href="#" data-attr="LOGON_FOOTER_MENU.requestAboutChase">About Chase</a></li>
-                            <li><a href="#" data-attr="LOGON_FOOTER_MENU.requestJpMorgan">J.P. Morgan</a></li>
-                            <li><a href="#" data-attr="LOGON_FOOTER_MENU.requestJpMorganChaseCo">JPMorgan Chase &amp; Co.</a></li>
+                            
                             <li><a href="#" data-attr="LOGON_FOOTER_MENU.requestCareers">Careers</a></li>
                             <li><a href="#" data-attr="LOGON_FOOTER_MENU.requestEspanol">Español</a></li>
                             <li><a href="#" data-attr="LOGON_FOOTER_MENU.requestChaseCanada">Chase Canada</a></li>
                             <li><a href="#" data-attr="LOGON_FOOTER_MENU.requestSiteMap">Site map</a></li>
                             <li>Member FDIC</li>
                             <li><i class="jpui equal-housing-lender icon " aria-hidden="true"></i> Equal Housing Lender</li>
-                            <li class="copyright-label">© 2015 JPMorgan Chase &amp; Co.</li>
+                            
                         </ul>
                     </div>
                 </div>
@@ -268,7 +261,7 @@ AMP.registerElement('amp-logon', AmpChaseLogon, $CSS$);
 <head>
     <meta charset="utf-8">
 
-    <title>Chase Logon</title>
+    <title>Logon</title>
 
     <link rel="canonical" href="amps.html">
 
